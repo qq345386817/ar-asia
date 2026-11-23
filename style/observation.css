@@ -1,0 +1,18 @@
+#compare-two-crabs { padding-block: 24px; }
+#compare-two-crabs > p { max-width: 76ch; }
+#compare-two-crabs ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 36px;
+  padding-inline-start: 1.6em;
+  margin-bottom: 0;
+}
+#compare-two-crabs li::marker { font-weight: 650; color: var(--muted); }
+#compare-two-crabs li > a { display: flex; align-items: center; gap: 12px; width: fit-content; }
+#compare-two-crabs li img { width: 88px; height: auto; border-radius: 4px; }
+#compare-two-crabs i { display: block; font-size: .85em; color: var(--muted); }
+#compare-two-crabs li p { margin: 8px 0 2px; }
+#compare-two-crabs small { color: var(--muted); }
+@media (max-width: 680px) {
+  #compare-two-crabs ol { grid-template-columns: 1fr; }
+}

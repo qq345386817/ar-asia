@@ -1,0 +1,112 @@
+{
+  "models": [
+    "35559c2236d04c1a80ccbe08cae863c6",
+    "4915ee5a2d9f46af9a24d3b8da505d00"
+  ],
+  "locales": {
+    "de-DE": {
+      "appAvailability": ["In der App enthalten","Nach dem Download offline ansehen"],
+      "brand": "Little Nature",
+      "title": "Zwei Krabben vergleichen",
+      "prompts": [
+        "Drehe die Krabbe zu dir. Welche Schere wirkt größer?",
+        "Drehe die Krabbe ein wenig. Erkennst du die Spitzen an den Seiten des Panzers?"
+      ],
+      "answer": "Welche Schere wirkt größer? Öffne „Zwei Krabben vergleichen“ und drehe die mitgelieferte Japanische Süßwasserkrabbe zu dir. Lade dann die Asiatische Paddelkrabbe und suche die Spitzen an den Seiten ihres Panzers. Mitgelieferte und heruntergeladene Exemplare kannst du offline betrachten.",
+      "description": "Asiens Tiere und Pflanzen in 3D entdecken: Vergleiche die Scheren und Panzerränder zweier Krabben. Online im Katalog oder offline in Little Nature.",
+      "question": "Wie vergleiche ich die beiden Krabben in der App?",
+      "appIntro": "Suche in der App nach gebräuchlichen oder wissenschaftlichen Namen. Filtere nach Kategorie, Animation oder Offline-Verfügbarkeit. Auf Mac, iPhone und iPad kannst du Modelle drehen und vergrößern; auf kompatiblen iPhones und iPads auch per Kamera in deiner Umgebung platzieren."
+    },
+    "en-US": {
+      "appAvailability": ["Included in the app","Download once to view offline"],
+      "brand": "Little Nature",
+      "title": "Compare two crabs",
+      "prompts": [
+        "Turn the crab to face you. Which claw looks larger?",
+        "Turn the crab slightly. Can you spot the points along the sides of its shell?"
+      ],
+      "answer": "Which claw looks larger? Open “Compare two crabs” and turn the included Japanese freshwater crab to face you. Then download the Asian paddle crab and look for points along the sides of its shell. Included and downloaded specimens stay available offline.",
+      "description": "Explore Asian animals and plants in 3D. Compare two crab specimens, from their claws to their shell edges. Browse online or keep specimens offline in Little Nature.",
+      "question": "How do I compare the two crabs in the app?",
+      "appIntro": "Search the app by common or scientific name, or filter by category, animation or offline availability. Rotate and zoom on Mac, iPhone and iPad. On compatible iPhone and iPad devices, you can also place a model in your surroundings with the camera."
+    },
+    "es-ES": {
+      "appAvailability": ["Incluido en la app","Sin conexión tras la descarga"],
+      "brand": "Little Nature",
+      "title": "Compara dos cangrejos",
+      "prompts": [
+        "Gira el cangrejo de frente. ¿Qué pinza parece más grande?",
+        "Gira un poco el cangrejo. ¿Ves las puntas en los bordes laterales del caparazón?"
+      ],
+      "answer": "¿Qué pinza parece más grande? Abre «Compara dos cangrejos» y gira de frente el cangrejo japonés de agua dulce que viene incluido. Después, descarga el cangrejo nadador asiático y busca las puntas en los bordes del caparazón. Los ejemplares incluidos y los descargados se pueden observar sin conexión.",
+      "description": "Explora en 3D la fauna y la flora de Asia. Compara las pinzas y el caparazón de dos cangrejos en la web o consulta los ejemplares sin conexión en Little Nature.",
+      "question": "¿Cómo comparo los dos cangrejos en la app?",
+      "appIntro": "Busca por nombre común o científico y filtra por categoría, animación o disponibilidad sin conexión. Gira y amplía los modelos en Mac, iPhone y iPad. En un iPhone o iPad compatible también puedes colocarlos en tu entorno con la cámara."
+    },
+    "fr-FR": {
+      "appAvailability": ["Inclus dans l’app","Hors ligne après téléchargement"],
+      "brand": "Little Nature",
+      "title": "Comparer deux crabes",
+      "prompts": [
+        "Tournez le crabe face à vous. Quelle pince paraît la plus grande ?",
+        "Tournez un peu le crabe. Voyez-vous les pointes sur les côtés de sa carapace ?"
+      ],
+      "answer": "Quelle pince paraît la plus grande ? Ouvrez « Comparer deux crabes » et tournez le crabe d’eau douce du Japon de face. Ce spécimen est inclus. Téléchargez ensuite le crabe nageur asiatique et cherchez les pointes sur les côtés de sa carapace. Les spécimens inclus ou téléchargés restent consultables hors ligne.",
+      "description": "Explorez la faune et la flore d’Asie en 3D. Comparez les pinces et la carapace de deux crabes en ligne, ou observez les spécimens hors ligne dans Little Nature.",
+      "question": "Comment comparer les deux crabes dans l’app ?",
+      "appIntro": "Dans l’app, recherchez un nom courant ou scientifique, ou filtrez par catégorie, animation ou disponibilité hors ligne. Faites pivoter et agrandissez le modèle sur Mac, iPhone ou iPad. Sur un iPhone ou un iPad compatible, placez-le aussi dans votre environnement avec la caméra."
+    },
+    "ja": {
+      "appAvailability": ["アプリに収録","ダウンロード後はオフラインでも観察可能"],
+      "brand": "小さな自然",
+      "title": "2種類のカニを見比べる",
+      "prompts": [
+        "カニを正面に向けてみよう。どちらのはさみが大きく見える？",
+        "カニを少し回してみよう。甲羅の左右の縁にとげが見える？"
+      ],
+      "answer": "どちらのはさみが大きく見える？図鑑で「2種類のカニを見比べる」を開き、収録済みのサワガニを正面に向けてみましょう。次はイシガニをダウンロードして少し回し、甲羅の縁にあるとげを探します。収録済みの標本やダウンロードした標本は、オフラインでも観察できます。",
+      "description": "アジアの動植物を3Dで観察できる図鑑です。サワガニの左右のはさみとイシガニの甲羅の縁を見比べましょう。ウェブで標本を開くほか、アプリ「小さな自然」では保存した標本をオフラインでも観察できます。",
+      "question": "アプリで2種類のカニを見比べるには？",
+      "appIntro": "アプリでは和名や学名で検索し、分類・アニメーションの有無・オフラインで見られるかどうかで絞り込めます。Mac、iPhone、iPadでは標本を回転・拡大でき、対応するiPhoneとiPadではカメラを使って目の前に配置することもできます。"
+    },
+    "ko": {
+      "appAvailability": ["앱에 기본 포함","다운로드 후 오프라인으로 관찰"],
+      "brand": "Little Nature",
+      "title": "게 두 종류 비교하기",
+      "prompts": [
+        "게를 정면으로 돌려 보세요. 어느 집게가 더 커 보이나요?",
+        "게를 살짝 돌려 보세요. 등딱지 양옆에 뾰족한 돌기가 보이나요?"
+      ],
+      "answer": "어느 집게가 더 커 보이나요? 도감에서 ‘게 두 종류 비교하기’를 열고 기본으로 제공되는 일본민물게를 정면으로 돌려 보세요. 이어서 일본민꽃게를 다운로드한 뒤 조금 돌려 등딱지 양옆의 뾰족한 돌기를 찾아보세요. 기본 제공 표본과 다운로드한 표본은 오프라인에서도 볼 수 있습니다.",
+      "description": "아시아의 동식물을 3D로 살펴보세요. 일본민물게의 양쪽 집게와 일본민꽃게의 등딱지 가장자리를 관찰할 수 있습니다. 웹에서 표본을 열거나 Little Nature 앱에 저장해 오프라인으로 보세요.",
+      "question": "앱에서 두 종류의 게를 어떻게 비교하나요?",
+      "appIntro": "앱에서 일반명이나 학명으로 검색하고 분류, 애니메이션 유무, 오프라인 사용 가능 여부로 표본을 골라 보세요. Mac, iPhone, iPad에서 모델을 돌리거나 확대할 수 있고, 호환되는 iPhone과 iPad에서는 카메라로 주변 공간에 놓아 볼 수도 있습니다."
+    },
+    "zh-Hans": {
+      "appAvailability": ["随 App 提供","首次查看需下载"],
+      "brand": "小小自然",
+      "title": "观察路线：比较两种蟹",
+      "prompts": [
+        "把蟹转到正面。哪只螯看起来更大？",
+        "轻轻转动蟹，能找到背甲两侧的尖齿吗？"
+      ],
+      "answer": "哪只螯看起来更大？从图鉴打开“观察路线：比较两种蟹”，把内置的日本泽蟹转到正面。再下载第二站的日本石蟹，轻轻转动它，找找背甲两侧的尖齿。内置和已下载的标本都能离线查看。",
+      "description": "小小自然是以亚洲动植物为主的 3D 图鉴。转动日本泽蟹比较两只螯的大小，再找找日本石蟹背甲边缘的尖齿。网页可在线查看标本，App 内置和已下载的标本也能离线观察。",
+      "question": "怎样在 App 里比较两种蟹？",
+      "appIntro": "在 App 中按常用名或学名搜索，也可按分类、有无动画或能否离线查看筛选。在 Mac、iPhone 和 iPad 上都能旋转、放大标本；支持 AR 的 iPhone 和 iPad 还可通过相机将模型放入身边的环境。"
+    },
+    "zh-Hant": {
+      "appAvailability": ["App 內建","首次檢視需下載"],
+      "brand": "小小自然",
+      "title": "觀察路線：比較兩種蟹",
+      "prompts": [
+        "把蟹轉到正面。哪隻螯看起來較大？",
+        "輕輕轉動蟹，找得到背甲兩側的尖齒嗎？"
+      ],
+      "answer": "哪隻螯看起來比較大？從圖鑑開啟「觀察路線：比較兩種蟹」，把內建的日本澤蟹轉到正面。再下載第二站的日本石蟹，輕輕轉動牠，找找背甲兩側的尖齒。內建和已下載的標本都能離線查看。",
+      "description": "小小自然是以亞洲動植物為主的 3D 圖鑑。轉動日本澤蟹比較兩隻螯的大小，再找找日本石蟹背甲邊緣的尖齒。網頁可線上檢視標本，App 內建及已下載的標本也能離線觀察。",
+      "question": "如何在 App 裡比較兩種蟹？",
+      "appIntro": "在 App 裡依常用名或學名搜尋，也可依分類、有無動畫或能否離線檢視篩選。在 Mac、iPhone 和 iPad 上都能旋轉、放大標本；支援 AR 的 iPhone 和 iPad 還可透過相機將模型放進周遭環境。"
+    }
+  }
+}

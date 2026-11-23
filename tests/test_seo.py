@@ -96,7 +96,7 @@ class SEOTests(unittest.TestCase):
                 faq = next(node for node in parser.schemas[0]["@graph"] if node["@type"] == "FAQPage")
                 visible = " ".join(parser.text)
                 source = json.loads((ROOT / "data/help-copy.json").read_text())
-                self.assertEqual(len(faq["mainEntity"]), len(source[locale]["questions"]))
+                self.assertEqual(len(faq["mainEntity"]), len(source[locale]["questions"]) + 1)
                 for entry in faq["mainEntity"]:
                     self.assertIn(entry["name"], visible)
                     self.assertIn(entry["acceptedAnswer"]["text"], visible)
@@ -113,6 +113,29 @@ class SEOTests(unittest.TestCase):
         self.assertIn("spatial volumes", guide)
         self.assertNotIn("App Review", guide)
         self.assertNotIn("pending", guide.lower())
+
+    def test_observation_route_links_to_both_specimens_in_app_order(self):
+        route = json.loads((ROOT / "data/crab-route.json").read_text())
+        self.assertEqual(set(route["locales"]), set(LOCALES))
+        for locale, content in route["locales"].items():
+            with self.subTest(locale=locale):
+                home = (ROOT / locale / "index.html").read_text()
+                section = home.split('id="compare-two-crabs"', 1)[1].split('</section>', 1)[0]
+                slugs = ['japanese-freshwater-crab-lowpoly', 'asian-paddle-crab']
+                self.assertLess(section.index(slugs[0]), section.index(slugs[1]))
+                for slug, prompt in zip(slugs, content["prompts"]):
+                    self.assertIn(f'/{locale}/models/{slug}/', section)
+                    self.assertIn(prompt, section)
+                    detail = (ROOT / locale / "models" / slug / "index.html").read_text()
+                    self.assertIn(f'/{locale}/#compare-two-crabs', detail)
+                page = PageParser()
+                page.feed(home)
+                app = next(node for node in page.schemas[0]["@graph"] if node["@type"] == "SoftwareApplication")
+                self.assertEqual(app["name"], content["brand"])
+                self.assertTrue(all(feature in " ".join(page.text) for feature in app["featureList"]))
+                help_page = PageParser()
+                help_page.feed((ROOT / locale / "help.html").read_text())
+                self.assertIn(content["question"], help_page.text)
 
     def test_creator_is_not_the_app_publisher(self):
         schema = {"@graph": [{"@type": "Organization", "@id": SITE + "/#organization",

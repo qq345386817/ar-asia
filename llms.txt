@@ -6,7 +6,16 @@ The collection focuses on Asian species and also includes some species from othe
 
 Browser viewing requires an internet connection. Some models use self-hosted GLB files; others connect to an embedded Sketchfab viewer when opened. Only models labeled as animated have animations. Study-card selections stay in the current browser; A4 and Letter printing and browser-provided PDF saving are supported.
 
-The native app offers 3D viewing and offline access to downloaded models on iPhone, iPad, and Mac. Camera-based AR is available only on compatible iPhone and iPad devices. Web flashcard printing is a website feature, not a claim about the native app.
+In the native app, use category, animation and offline-availability filters or search by localized or scientific name. Included specimens work offline immediately; other specimens require one download before offline viewing. On Mac, use ordinary 3D rotation and zoom. Camera-based AR is available only on compatible iPhone and iPad devices. Web flashcard printing is a website feature, not a claim about the native app.
+
+## Compare two crabs: an observation route
+
+Open “Compare two crabs” in the app catalog. The [two-stop guide](https://ar-asia.luopeike.com/en-US/#compare-two-crabs) also links to both online specimens. The observations refer to these models, not every individual of the species.
+
+1. [Japanese freshwater crab](https://ar-asia.luopeike.com/en-US/models/japanese-freshwater-crab-lowpoly/) (*Geothelphusa dehaani*): the low-poly specimen is included in the app. Rotate it to face you and compare the two claws.
+2. [Asian paddle crab](https://ar-asia.luopeike.com/en-US/models/asian-paddle-crab/) (*Charybdis japonica*): download this specimen in the app, then turn it slightly to see the pointed sides of the carapace.
+
+Both specimen pages link to the original CC0 model by ffishAsia-and-floraZia. These observations do not require a camera.
 
 ## Apple Vision Pro and visionOS
 

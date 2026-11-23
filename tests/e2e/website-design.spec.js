@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
 const locales = ["en-US", "de-DE", "ja", "ko", "zh-Hans", "zh-Hant", "fr-FR", "es-ES"];
+const routes = JSON.parse(await readFile(new URL("../../data/crab-route.json", import.meta.url), "utf8")).locales;
 const catalog = JSON.parse(await readFile(new URL("../../../FFishAsia/Resources/manifest.json", import.meta.url), "utf8"));
 
 test("localized homepages keep specimen and navigation visible in both themes", async ({ page }) => {
@@ -14,7 +15,7 @@ test("localized homepages keep specimen and navigation visible in both themes", 
       for (const width of [320, 390, 768, 1440, 1920]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`/${locale}/`);
-        await expect(page.locator("h1")).toHaveText("Little Nature");
+        await expect(page.locator("h1")).toHaveText(routes[locale].brand);
         await expect(page.locator(".hero-specimen")).toBeVisible();
         await expect.poll(() => page.locator(".hero-specimen").evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
         await expect(page.locator(".hero-actions .button")).toHaveAttribute("href", `/${locale}/models/`);
@@ -64,6 +65,22 @@ test("homepage calls to action and language selector reach the corresponding too
   await page.locator(".hero-actions .button").click();
   await expect(page).toHaveURL(/\/de-DE\/models\/$/);
   await expect(page.locator(".specimen-tile")).toHaveCount(catalog.models.length);
+});
+
+test("both specimens lead back to the localized observation route", async ({ page }) => {
+  for (const locale of locales) {
+    await page.goto(`/${locale}/help`);
+    await page.locator(`a[href="/${locale}/#compare-two-crabs"]`).click();
+    const section = page.locator("#compare-two-crabs");
+    await expect(section.locator("h2")).toHaveText(routes[locale].title);
+    for (const link of await section.locator("li a").all()) {
+      const url = await link.getAttribute("href");
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(url + "$"));
+      await page.locator(`a[href="/${locale}/#compare-two-crabs"]`).click();
+      await expect(section).toBeVisible();
+    }
+  }
 });
 
 test("language navigation remains usable without JavaScript", async ({ browser }) => {

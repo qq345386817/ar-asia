@@ -763,7 +763,7 @@ def render_page(model, locale, all_models, experience):
       <section class="section">
         <h2>{esc(section_label(locale, "species_notes"))}</h2>
 {notes_html}
-{reference_html}
+{reference_html}{experience.route_backlink(model, locale)}
       </section>
       <section class="section related-models">
         <h2>{esc(section_label(locale, "related_models"))}</h2>
@@ -1181,11 +1181,12 @@ def correct_publisher_identity(document):
     return document
 
 
-def update_website_privacy(experience, locale):
+def update_website_privacy(experience, locale, document=None):
     from html.parser import HTMLParser
 
     path = ROOT / locale / "privacy-policy.html"
-    document = path.read_text(encoding="utf-8")
+    if document is None:
+        document = path.read_text(encoding="utf-8")
     lines = document.splitlines(keepends=True)
 
     class PolicyParser(HTMLParser):
@@ -1320,10 +1321,8 @@ def main():
         write_page(ROOT / locale / "study-cards" / "index.html", experience.render_study(locale), f"{SITE}/{locale}/study-cards/")
         for theme in experience.config["themes"]:
             write_page(ROOT / locale / "collections" / theme / "index.html", experience.render_listing(locale, theme=theme), f"{SITE}/{locale}/collections/{theme}/")
-        policy = ROOT / locale / "privacy-policy.html"
-        if locale in {"fr-FR", "es-ES"}:
-            write_page(policy, experience.render_privacy(locale), f"{SITE}/{locale}/privacy-policy")
-        update_website_privacy(experience, locale)
+        policy = experience.render_privacy(locale) if locale in {"fr-FR", "es-ES"} else None
+        update_website_privacy(experience, locale, policy)
         write_page(ROOT / locale / "help.html", experience.render_help(locale), f"{SITE}/{locale}/help")
     generate_sitemap(models)
     print(f"Generated {len(models) * len(LOCALES)} model pages.")

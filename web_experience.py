@@ -44,6 +44,10 @@ class Experience:
         self.language_names = language_names
         self.copy = json.loads((ROOT / "data/web-copy.json").read_text())
         self.help_copy = json.loads((ROOT / "data/help-copy.json").read_text())
+        route = json.loads((ROOT / "data/crab-route.json").read_text())
+        self.route_copy = route["locales"]
+        by_id = {model["id"]: model for model in models}
+        self.route_models = [by_id[uid] for uid in route["models"]]
         self.config = json.loads((ROOT / "data/experience.json").read_text())
         self.assets = json.loads((ROOT / "data/web-assets.json").read_text())["models"]
         expected = set(self.copy["en-US"])
@@ -143,15 +147,17 @@ class Experience:
 
     def app_band(self, locale, surface):
         text = self.copy[locale]
+        body = self.route_copy[locale]["appIntro"] if surface == "home" else text["appBody"]
         return f"""
     <aside class="app-band">
       <img src="/app-icon.png" alt="" width="52" height="52" loading="lazy">
-      <div><h2>{esc(text['appTitle'])}</h2><p>{esc(text['appBody'])}</p><p class="spatial-status">{esc(text['visionStatus'])}</p></div>
+      <div><h2>{esc(text['appTitle'])}</h2><p>{esc(body)}</p><p class="spatial-status">{esc(text['visionStatus'])}</p></div>
       <a class="button app-store-link" data-surface="{esc(surface)}" href="{esc(self.app_url(locale, surface))}">{esc(text['appCta'])}<i data-lucide="arrow-up-right"></i></a>
     </aside>"""
 
     def head(self, locale, path, title, description, schema):
         language = self.locales[locale]["lang"]
+        route_style = f'<link rel="stylesheet" href="{asset_url("/style/observation.css")}">' if not path else ""
         alternates = "".join(
             f'<link rel="alternate" hreflang="{candidate}" href="{SITE}/{candidate}/{path}">\n'
             for candidate in self.locales
@@ -170,7 +176,7 @@ class Experience:
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="{asset_url('/style/base.css')}">
-  <link rel="stylesheet" href="{asset_url('/style/experience.css')}">
+  <link rel="stylesheet" href="{asset_url('/style/experience.css')}">{route_style}
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:type" content="website">
@@ -216,9 +222,10 @@ class Experience:
       <label class="animation-filter"><input id="animated-filter" type="checkbox"><span>{esc(text['animatedOnly'])}</span></label>
     </form>"""
 
-    def theme_links(self, locale):
+    def theme_links(self, locale, home=False):
         text = self.copy[locale]
-        return '<nav class="theme-links" aria-label="' + esc(text["theme"]) + '">' + "".join(
+        route_link = f'<a href="#compare-two-crabs">{esc(self.route_copy[locale]["title"])}</a>' if home else ''
+        return '<nav class="theme-links" aria-label="' + esc(text["theme"]) + '">' + route_link + "".join(
             f'<a href="/{locale}/collections/{key}/"><i data-lucide="{theme["icon"]}"></i>{esc(text["themes"][key]["title"])}</a>'
             for key, theme in self.config["themes"].items()
         ) + "</nav>"
@@ -232,7 +239,7 @@ class Experience:
       <img class="hero-specimen" src="{asset_url(item['image'])}" alt="{esc(text['imageAlt'].replace('{name}', item['name']))}" width="1024" height="576" fetchpriority="high">
       <div class="hero-copy">
         <p class="hero-kicker">{esc(text['homeSubtitle'])}</p>
-        <h1 id="home-title">Little Nature</h1>
+        <h1 id="home-title">{esc(self.route_copy[locale]['brand'])}</h1>
         <p class="hero-description">{esc(text['catalogDescription'])}</p>
         <div class="hero-actions">
           <a class="button" href="/{locale}/models/">{esc(text['all'])}<i data-lucide="arrow-up-right"></i></a>
@@ -251,8 +258,8 @@ class Experience:
         observation = ""
         if home:
             path = ""
-            title = "Little Nature"
-            description = text["catalogDescription"]
+            title = self.route_copy[locale]["brand"]
+            description = self.route_copy[locale]["description"]
             models = [model for key in self.config["featured"] for model in self.models if stem(model) == key]
         elif category:
             path += {"animal": "animals", "plant": "plants", "special": "special"}[category] + "/"
@@ -281,14 +288,24 @@ class Experience:
         if home:
             schema["@graph"].append({"@type": "WebSite", "@id": SITE + "/#website",
                                      "name": "Little Nature", "url": SITE + "/" + locale + "/", "inLanguage": spec["lang"]})
+            route = self.route_copy[locale]
+            schema["@graph"][0]["about"] = {"@id": APP_STORE}
+            schema["@graph"].append({"@type": "SoftwareApplication", "@id": APP_STORE,
+                                     "name": route["brand"], "downloadUrl": APP_STORE,
+                                     "applicationCategory": "EducationalApplication",
+                                     "operatingSystem": ["iOS", "iPadOS", "macOS", "visionOS"],
+                                     "featureList": [route["title"], route["appIntro"], text["visionStatus"]]})
         more = f'<a class="text-link" href="/{locale}/models/">{esc(text["all"])}<i data-lucide="arrow-up-right"></i></a>' if home else ""
         section_title = text["featured"] if home else title
         result_text = text["results"].replace("{count}", str(len(models))).replace("{total}", str(len(models)))
         empty = f"""<div class="empty-state" id="catalog-empty" hidden><h2>{esc(text['noResults'])}</h2><button class="button secondary" id="reset-filters" type="button"><i data-lucide="rotate-ccw"></i>{esc(text['resetFilters'])}</button><a id="search-all-link" href="/{locale}/models/" hidden>{esc(text['searchAll'])}</a></div>"""
         intro = self.home_hero(locale) if home else f'<section class="catalog-intro"><div><h1>{esc(title)}</h1><p>{esc(description)}</p></div></section>'
-        return self.head(locale, path, title + (" | Little Nature" if not home else " | " + text["catalogTitle"]), text["catalogDescription"] if home else description, schema) + self.header(locale, path) + f"""
+        app_intro = self.app_band(locale, "home" if home else "catalog")
+        if home:
+            app_intro = self.route_section(locale) + app_intro
+        return self.head(locale, path, title + (" | Little Nature" if not home else " | " + text["catalogTitle"]), description, schema) + self.header(locale, path) + f"""
     {intro}
-    {self.theme_links(locale)}
+    {self.theme_links(locale, home=home)}
     {observation}
     <section class="catalog-section" aria-label="{esc(section_title)}">
       <div class="section-heading"><h2>{esc(section_title)}</h2>{more}</div>
@@ -296,10 +313,27 @@ class Experience:
       <p class="result-count" id="result-count" role="status" aria-live="polite">{esc(result_text)}</p>
       <div class="specimen-grid">{self.cards(models, locale)}</div>{empty}
     </section>
-    {self.app_band(locale, 'home' if home else 'catalog')}
+    {app_intro}
     {self.footer(locale)}
     </main>{self.runtime(models, locale, 'catalog', initialCategory=category or '', theme=theme or '', home=home)}</body></html>
 """
+
+    def route_section(self, locale):
+        route = self.route_copy[locale]
+        stops = []
+        for model, prompt, availability in zip(self.route_models, route["prompts"], route["appAvailability"]):
+            item = self.model_data(model, locale)
+            stops.append(f'<li><a href="{esc(item["url"])}"><img src="{esc(item["thumbnail"])}" '
+                         f'width="128" height="72" alt="" loading="lazy"><span>{esc(item["name"])}'
+                         f'<i lang="la">{esc(model["scientific_name"])}</i></span></a>'
+                         f'<p>{esc(prompt)}</p><small>{esc(availability)}</small></li>')
+        return (f'<section id="compare-two-crabs" class="observation-section"><h2>{esc(route["title"])}</h2>'
+                f'<p>{esc(route["description"])}</p><ol>{"".join(stops)}</ol></section>')
+
+    def route_backlink(self, model, locale):
+        if model not in self.route_models:
+            return ""
+        return f'<p><a href="/{locale}/#compare-two-crabs">{esc(self.route_copy[locale]["title"])}</a></p>'
 
     def observation(self, locale, theme):
         text = self.copy[locale]
@@ -377,7 +411,8 @@ class Experience:
     def render_help(self, locale):
         text = self.help_copy[locale]
         url = SITE + "/" + locale + "/help"
-        questions = text["questions"]
+        route = self.route_copy[locale]
+        questions = [(route["question"], route["answer"], "#compare-two-crabs"), *text["questions"]]
         schema = {"@context": "https://schema.org", "@graph": [
             {"@type": "FAQPage", "@id": url + "#faq", "url": url,
              "name": text["title"], "description": text["description"],
@@ -395,6 +430,8 @@ class Experience:
             label = self.copy[locale]["studyCards"] if path == "study-cards/" else (
                 self.copy[locale]["themes"]["motion"]["title"] if path == "collections/motion/" else (
                     self.locales[locale]["models"] if path else self.copy[locale]["appCta"]))
+            if path == "#compare-two-crabs":
+                label = route["title"]
             sections.append(f'<section class="help-answer"><h2>{esc(question)}</h2><p>{esc(answer)}</p>'
                             f'<a href="{esc(target)}">{esc(label)}</a></section>')
         return self.head(locale, "help", text["title"] + " | Little Nature", text["description"], schema) + self.header(locale, "help") + f"""
