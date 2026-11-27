@@ -50,17 +50,26 @@ class Experience:
         self.route_models = [by_id[uid] for uid in route["models"]]
         self.config = json.loads((ROOT / "data/experience.json").read_text())
         self.assets = json.loads((ROOT / "data/web-assets.json").read_text())["models"]
+        self.showcase = json.loads((ROOT / "data/home-showcase.json").read_text())
         expected = set(self.copy["en-US"])
         for locale in locales:
             if set(self.copy[locale]) != expected:
                 raise ValueError("Incomplete website translations: " + locale)
+            if locale not in self.showcase["locales"]:
+                raise ValueError("Incomplete home showcase translations: " + locale)
         known = {stem(model) for model in models}
         for key in self.config["featured"]:
             if key not in known:
                 raise ValueError("Unknown featured model: " + key)
+        for item in self.showcase["heroSpecimens"]:
+            if item["stem"] not in known:
+                raise ValueError("Unknown hero showcase model: " + item["stem"])
         for theme in self.config["themes"].values():
             if not set(theme["models"]).issubset(known):
                 raise ValueError("Unknown theme model")
+
+    def model_by_stem(self, key):
+        return next(model for model in self.models if stem(model) == key)
 
     def name(self, model, locale):
         return model.get(self.locales[locale]["name_key"]) or model["name_en"]
@@ -148,16 +157,20 @@ class Experience:
     def app_band(self, locale, surface):
         text = self.copy[locale]
         body = self.route_copy[locale]["appIntro"] if surface == "home" else text["appBody"]
+        eyebrow = f'<p class="section-eyebrow">{esc(self.showcase["locales"][locale]["appEyebrow"])}</p>' if surface == "home" else ""
         return f"""
-    <aside class="app-band">
-      <img src="/app-icon.png" alt="" width="52" height="52" loading="lazy">
-      <div><h2>{esc(text['appTitle'])}</h2><p>{esc(body)}</p><p class="spatial-status">{esc(text['visionStatus'])}</p></div>
-      <a class="button app-store-link" data-surface="{esc(surface)}" href="{esc(self.app_url(locale, surface))}">{esc(text['appCta'])}<i data-lucide="arrow-up-right"></i></a>
+    <aside class="app-band" data-reveal>
+      <div class="app-band-inner">
+        <img src="/app-icon.png" alt="" width="64" height="64" loading="lazy">
+        <div class="app-band-copy">{eyebrow}<h2>{esc(text['appTitle'])}</h2><p>{esc(body)}</p><p class="spatial-status">{esc(text['visionStatus'])}</p></div>
+        <a class="button app-store-link" data-surface="{esc(surface)}" href="{esc(self.app_url(locale, surface))}">{esc(text['appCta'])}<i data-lucide="arrow-up-right"></i></a>
+      </div>
     </aside>"""
 
     def head(self, locale, path, title, description, schema):
         language = self.locales[locale]["lang"]
         route_style = f'<link rel="stylesheet" href="{asset_url("/style/observation.css")}">' if not path else ""
+        body_class = "experience-site home-page" if not path else "experience-site"
         alternates = "".join(
             f'<link rel="alternate" hreflang="{candidate}" href="{SITE}/{candidate}/{path}">\n'
             for candidate in self.locales
@@ -185,7 +198,7 @@ class Experience:
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{json_script(schema)}</script>
 </head>
-<body class="experience-site"><main class="site-shell experience-shell">"""
+<body class="{body_class}"><div class="scroll-progress" aria-hidden="true"></div><main class="site-shell experience-shell">"""
 
     def cards(self, models, locale):
         text = self.copy[locale]
@@ -224,29 +237,215 @@ class Experience:
 
     def theme_links(self, locale, home=False):
         text = self.copy[locale]
-        route_link = f'<a href="#compare-two-crabs">{esc(self.route_copy[locale]["title"])}</a>' if home else ''
+        route_link = f'<a class="theme-pill theme-pill-route" href="#compare-two-crabs"><i data-lucide="compass"></i><span>{esc(self.route_copy[locale]["title"])}</span></a>' if home else ""
         return '<nav class="theme-links" aria-label="' + esc(text["theme"]) + '">' + route_link + "".join(
-            f'<a href="/{locale}/collections/{key}/"><i data-lucide="{theme["icon"]}"></i>{esc(text["themes"][key]["title"])}</a>'
+            f'<a class="theme-pill" href="/{locale}/collections/{key}/"><i data-lucide="{theme["icon"]}"></i><span>{esc(text["themes"][key]["title"])}</span></a>'
             for key, theme in self.config["themes"].items()
         ) + "</nav>"
 
+    def hero_showcase_payload(self, locale):
+        spec = self.locales[locale]
+        items = []
+        for entry in self.showcase["heroSpecimens"]:
+            model = self.model_by_stem(entry["stem"])
+            item = self.model_data(model, locale)
+            items.append({
+                "id": item["id"],
+                "name": item["name"],
+                "scientific": item["scientific"],
+                "categoryLabel": item["categoryLabel"],
+                "animated": item["animated"],
+                "image": asset_url(item["image"]),
+                "thumbnail": item["thumbnail"],
+                "url": item["url"],
+                "glb": item["glb"],
+                "accent": entry["accent"],
+                "animationLabel": spec["animation"],
+            })
+        return items
+
+    def route_showcase_payload(self, locale):
+        route = self.route_copy[locale]
+        stops = []
+        for model, prompt, availability in zip(self.route_models, route["prompts"], route["appAvailability"]):
+            item = self.model_data(model, locale)
+            stops.append({
+                "id": item["id"],
+                "name": item["name"],
+                "scientific": item["scientific"],
+                "image": asset_url(item["image"]),
+                "thumbnail": item["thumbnail"],
+                "url": item["url"],
+                "glb": item["glb"],
+                "animated": item["animated"],
+                "prompt": prompt,
+                "availability": availability,
+            })
+        return stops
+
     def home_hero(self, locale):
         text = self.copy[locale]
-        model = next(model for model in self.models if stem(model) == "sakura_cherry_blossom")
-        item = self.model_data(model, locale)
+        show = self.showcase["locales"][locale]
+        items = self.hero_showcase_payload(locale)
+        first = items[0]
+        proof_items = "".join(f'<li><span class="proof-dot" aria-hidden="true"></span>{esc(item)}</li>' for item in show["proof"])
+        play_icon = '<i data-lucide="play" class="hero-switch-anim"></i>'
+        switcher = "".join(
+            f'<button class="hero-switch-pill{" is-active" if index == 0 else ""}" type="button" role="tab" '
+            f'aria-label="{esc(entry["name"])}" aria-selected="{"true" if index == 0 else "false"}" '
+            f'tabindex="{0 if index == 0 else -1}" data-hero-index="{index}" data-accent="{esc(entry["accent"])}">'
+            f'<img src="{esc(entry["thumbnail"])}" alt="" width="40" height="24" loading="eager">'
+            f'<span class="hero-switch-name">{esc(entry["name"])}</span>'
+            f'{play_icon if entry["animated"] else ""}'
+            f'</button>'
+            for index, entry in enumerate(items)
+        )
         return f"""
-    <section class="home-hero" aria-labelledby="home-title">
-      <img class="hero-specimen" src="{asset_url(item['image'])}" alt="{esc(text['imageAlt'].replace('{name}', item['name']))}" width="1024" height="576" fetchpriority="high">
+    <section class="home-hero" aria-labelledby="home-title" style="--hero-accent: {esc(first['accent'])}">
+      <div class="hero-ambient" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="hero-kicker">{esc(text['homeSubtitle'])}</p>
+        <p class="hero-kicker"><span class="kicker-dot" aria-hidden="true"></span>{esc(text['homeSubtitle'])}</p>
         <h1 id="home-title">{esc(self.route_copy[locale]['brand'])}</h1>
         <p class="hero-description">{esc(text['catalogDescription'])}</p>
         <div class="hero-actions">
           <a class="button" href="/{locale}/models/">{esc(text['all'])}<i data-lucide="arrow-up-right"></i></a>
           <a class="hero-motion-link" href="/{locale}/collections/motion/"><i data-lucide="play"></i>{esc(text['themes']['motion']['title'])}</a>
         </div>
+        <ul class="hero-proof">{proof_items}</ul>
       </div>
-      <a class="hero-specimen-caption" href="{item['url']}">{esc(item['name'])}<i data-lucide="arrow-up-right"></i></a>
+      <div class="hero-stage">
+        <div class="hero-stage-card" id="hero-stage-card">
+          <div class="hero-stage-bar">
+            <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="stage-badge"><i data-lucide="sparkles"></i>{esc(show['stage']['badge'])}</span>
+            <span class="stage-anim-pill" id="hero-anim-pill"{" hidden" if not first["animated"] else ""}><i data-lucide="play"></i>{esc(first['animationLabel'])}</span>
+            <div class="stage-inline-controls" id="hero-inline-controls" hidden>
+              <button class="stage-mini-btn" id="hero-play-toggle" type="button" title="{esc(text['play'])}" aria-label="{esc(text['play'])}" aria-pressed="false" hidden><i data-lucide="play"></i></button>
+              <button class="stage-mini-btn" id="hero-reset-view" type="button" title="{esc(text['reset'])}" aria-label="{esc(text['reset'])}"><i data-lucide="rotate-ccw"></i></button>
+              <button class="stage-mini-btn" id="hero-close-3d" type="button" title="{esc(text['clear'])}" aria-label="{esc(text['clear'])}"><i data-lucide="x"></i></button>
+            </div>
+          </div>
+          <div class="hero-stage-viewport" id="hero-stage-viewport">
+            <img class="hero-specimen" id="hero-specimen-img" src="{esc(first['image'])}" alt="{esc(text['imageAlt'].replace('{name}', first['name']))}" width="1024" height="576" fetchpriority="high">
+            <div class="hero-3d-mount" id="hero-3d-mount" hidden></div>
+            <div class="hero-stage-status" id="hero-stage-status" role="status" hidden></div>
+            <button class="hero-launch-btn" id="hero-launch-3d" type="button"><i data-lucide="box"></i><span>{esc(text['view3d'])}</span></button>
+            <a class="hero-specimen-caption" id="hero-specimen-caption" href="{esc(first['url'])}"><span id="hero-caption-name">{esc(first['name'])}</span><i data-lucide="arrow-up-right"></i></a>
+          </div>
+          <div class="hero-switcher" role="tablist" aria-label="{esc(show['stage']['switcherLabel'])}">{switcher}</div>
+        </div>
+      </div>
+    </section>"""
+
+    def workflow_section(self, locale):
+        show = self.showcase["locales"][locale]["workflow"]
+        crab = self.model_data(self.model_by_stem("japanese_freshwater_crab_lowpoly"), locale)
+        paddle = self.model_data(self.model_by_stem("asian_paddle_crab"), locale)
+        sakura = self.model_data(self.model_by_stem("sakura_cherry_blossom"), locale)
+        lotus = self.model_data(self.model_by_stem("indian_lotus"), locale)
+        visuals = [
+            f"""<div class="wf-visual wf-visual-3d" aria-hidden="true">
+              <div class="wf-orbit-ring"></div>
+              <img src="{esc(crab['thumbnail'])}" alt="" width="256" height="144" loading="lazy">
+              <span class="wf-chip"><i data-lucide="box"></i>360° · 3D</span>
+            </div>""",
+            f"""<div class="wf-visual wf-visual-compare" aria-hidden="true">
+              <div class="wf-pair">
+                <span class="wf-mini-card"><img src="{esc(crab['thumbnail'])}" alt="" width="128" height="72" loading="lazy"><b>01</b></span>
+                <span class="wf-mini-card"><img src="{esc(paddle['thumbnail'])}" alt="" width="128" height="72" loading="lazy"><b>02</b></span>
+              </div>
+              <span class="wf-chip"><i data-lucide="eye"></i>{esc(self.copy[locale]['observe'])}</span>
+            </div>""",
+            f"""<div class="wf-visual wf-visual-print" aria-hidden="true">
+              <div class="wf-sheet wf-sheet-back"><img src="{esc(lotus['thumbnail'])}" alt="" width="128" height="72" loading="lazy"></div>
+              <div class="wf-sheet wf-sheet-front"><img src="{esc(sakura['thumbnail'])}" alt="" width="128" height="72" loading="lazy"><span></span><i></i></div>
+              <span class="wf-chip"><i data-lucide="printer"></i>A4 / Letter</span>
+            </div>""",
+        ]
+        cards = "".join(
+            f"""<article class="workflow-card" data-reveal style="--j:{index}">
+              {visuals[index]}
+              <h3>{esc(step['title'])}</h3>
+              <p>{esc(step['body'])}</p>
+            </article>"""
+            for index, step in enumerate(show["steps"])
+        )
+        return f"""
+    <section class="workflow-section" aria-labelledby="workflow-title">
+      <header class="band-head band-head--center" data-reveal>
+        <p class="section-eyebrow">{esc(show['eyebrow'])}</p>
+        <h2 id="workflow-title">{esc(show['title'])}</h2>
+      </header>
+      <div class="workflow-grid">{cards}</div>
+    </section>"""
+
+    def beyond_section(self, locale):
+        text = self.copy[locale]
+        show = self.showcase["locales"][locale]["beyond"]
+        sakura = self.model_data(self.model_by_stem("sakura_cherry_blossom"), locale)
+        dragonfly = self.model_data(self.model_by_stem("golden_ringed_dragonfly"), locale)
+        frog = self.model_data(self.model_by_stem("forest_green_tree_frog"), locale)
+        lotus = self.model_data(self.model_by_stem("indian_lotus"), locale)
+        chips = "".join(f'<span class="platform-chip">{esc(chip)}</span>' for chip in show["platformChips"])
+        return f"""
+    <section class="beyond-section" aria-labelledby="beyond-title">
+      <header class="band-head band-head--center" data-reveal>
+        <p class="section-eyebrow">{esc(show['eyebrow'])}</p>
+        <h2 id="beyond-title">{esc(show['title'])}</h2>
+      </header>
+      <div class="beyond-row" data-reveal>
+        <div class="beyond-visual beyond-cards-stage" id="beyond-cards-stage" data-mode="named">
+          <div class="fan-deck" aria-hidden="true">
+            <figure class="fan-card fan-card-1">
+              <img src="{esc(dragonfly['thumbnail'])}" alt="" width="256" height="144" loading="lazy">
+              <figcaption><strong>{esc(dragonfly['name'])}</strong><em>{esc(dragonfly['scientific'])}</em></figcaption>
+            </figure>
+            <figure class="fan-card fan-card-2">
+              <img src="{esc(sakura['thumbnail'])}" alt="" width="256" height="144" loading="lazy">
+              <figcaption><strong>{esc(sakura['name'])}</strong><em>{esc(sakura['scientific'])}</em></figcaption>
+            </figure>
+            <figure class="fan-card fan-card-3">
+              <img src="{esc(frog['thumbnail'])}" alt="" width="256" height="144" loading="lazy">
+              <figcaption><strong>{esc(frog['name'])}</strong><em>{esc(frog['scientific'])}</em></figcaption>
+            </figure>
+          </div>
+          <div class="beyond-mode-toggle" role="group" aria-label="{esc(text['layout'])}">
+            <button class="mode-pill is-active" type="button" data-card-mode="named" aria-pressed="true">{esc(text['namedCards'])}</button>
+            <button class="mode-pill" type="button" data-card-mode="matching" aria-pressed="false">{esc(text['matchingCards'])}</button>
+          </div>
+        </div>
+        <div class="beyond-copy">
+          <p class="section-eyebrow">{esc(show['cardsBadge'])}</p>
+          <h3>{esc(show['cardsTitle'])}</h3>
+          <p>{esc(text['studyDescription'])}</p>
+          <p class="beyond-meta">{esc(show['cardsMeta'])}</p>
+          <a class="button secondary" href="/{locale}/study-cards/"><i data-lucide="printer"></i>{esc(show['cardsCta'])}<i data-lucide="arrow-up-right"></i></a>
+        </div>
+      </div>
+      <div class="beyond-row beyond-row--reverse" data-reveal>
+        <div class="beyond-visual beyond-spatial-stage" aria-hidden="true">
+          <div class="spatial-window spatial-vision">
+            <div class="spatial-chrome"><span>visionOS 2.0+</span><i></i></div>
+            <img src="{esc(lotus['thumbnail'])}" alt="" width="256" height="144" loading="lazy">
+            <div class="spatial-ornament"><span></span><span></span><span></span></div>
+          </div>
+          <div class="spatial-window spatial-mac">
+            <div class="spatial-chrome"><span>macOS</span></div>
+            <img src="{esc(frog['thumbnail'])}" alt="" width="256" height="144" loading="lazy">
+          </div>
+          <div class="spatial-window spatial-ios">
+            <div class="spatial-chrome"><span>AR</span></div>
+            <img src="{esc(sakura['thumbnail'])}" alt="" width="256" height="144" loading="lazy">
+          </div>
+        </div>
+        <div class="beyond-copy">
+          <p class="section-eyebrow">{esc(show['platformsBadge'])}</p>
+          <h3>{esc(show['platformsTitle'])}</h3>
+          <p>{esc(text['appBody'])}</p>
+          <div class="platform-chips">{chips}</div>
+          <a class="button app-store-link" data-surface="home" href="{esc(self.app_url(locale, 'home'))}">{esc(text['appCta'])}<i data-lucide="arrow-up-right"></i></a>
+        </div>
+      </div>
     </section>"""
 
     def render_listing(self, locale, category=None, theme=None, home=False):
@@ -300,12 +499,35 @@ class Experience:
         result_text = text["results"].replace("{count}", str(len(models))).replace("{total}", str(len(models)))
         empty = f"""<div class="empty-state" id="catalog-empty" hidden><h2>{esc(text['noResults'])}</h2><button class="button secondary" id="reset-filters" type="button"><i data-lucide="rotate-ccw"></i>{esc(text['resetFilters'])}</button><a id="search-all-link" href="/{locale}/models/" hidden>{esc(text['searchAll'])}</a></div>"""
         intro = self.home_hero(locale) if home else f'<section class="catalog-intro"><div><h1>{esc(title)}</h1><p>{esc(description)}</p></div></section>'
-        app_intro = self.app_band(locale, "home" if home else "catalog")
         if home:
-            app_intro = self.route_section(locale) + app_intro
-        return self.head(locale, path, title + (" | Little Nature" if not home else " | " + text["catalogTitle"]), description, schema) + self.header(locale, path) + f"""
+            show_feat = self.showcase["locales"][locale]["featured"]
+            featured_head = f'<div class="catalog-head" data-reveal><p class="section-eyebrow">{esc(show_feat["eyebrow"])}</p><div class="section-heading"><h2>{esc(section_title)}</h2>{more}</div><p class="catalog-sub">{esc(show_feat["subtitle"])}</p></div>'
+            catalog_block = f"""
+    <section class="catalog-section band-tint" aria-label="{esc(section_title)}">
+      {featured_head}
+      {self.toolbar(locale, category or '')}
+      <p class="result-count" id="result-count" role="status" aria-live="polite">{esc(result_text)}</p>
+      <div class="specimen-grid">{self.cards(models, locale)}</div>{empty}
+    </section>"""
+            body_sections = (
+                f"{intro}\n    {self.theme_links(locale, home=True)}\n"
+                f"    {self.route_section(locale)}\n"
+                f"    {self.workflow_section(locale)}\n"
+                f"    {catalog_block}\n"
+                f"    {self.beyond_section(locale)}\n"
+                f"    {self.app_band(locale, 'home')}"
+            )
+            extra = {
+                "initialCategory": "",
+                "theme": "",
+                "home": True,
+                "heroShowcase": self.hero_showcase_payload(locale),
+                "routeShowcase": self.route_showcase_payload(locale),
+            }
+        else:
+            body_sections = f"""
     {intro}
-    {self.theme_links(locale, home=home)}
+    {self.theme_links(locale, home=False)}
     {observation}
     <section class="catalog-section" aria-label="{esc(section_title)}">
       <div class="section-heading"><h2>{esc(section_title)}</h2>{more}</div>
@@ -313,22 +535,77 @@ class Experience:
       <p class="result-count" id="result-count" role="status" aria-live="polite">{esc(result_text)}</p>
       <div class="specimen-grid">{self.cards(models, locale)}</div>{empty}
     </section>
-    {app_intro}
+    {self.app_band(locale, 'catalog')}"""
+            extra = {"initialCategory": category or "", "theme": theme or "", "home": False}
+        return self.head(locale, path, title + (" | Little Nature" if not home else " | " + text["catalogTitle"]), description, schema) + self.header(locale, path) + f"""
+    {body_sections}
     {self.footer(locale)}
-    </main>{self.runtime(models, locale, 'catalog', initialCategory=category or '', theme=theme or '', home=home)}</body></html>
+    </main>{self.runtime(models, locale, 'catalog', **extra)}</body></html>
 """
 
     def route_section(self, locale):
         route = self.route_copy[locale]
+        show = self.showcase["locales"][locale]["route"]
+        text = self.copy[locale]
+        stops_data = self.route_showcase_payload(locale)
         stops = []
-        for model, prompt, availability in zip(self.route_models, route["prompts"], route["appAvailability"]):
-            item = self.model_data(model, locale)
-            stops.append(f'<li><a href="{esc(item["url"])}"><img src="{esc(item["thumbnail"])}" '
-                         f'width="128" height="72" alt="" loading="lazy"><span>{esc(item["name"])}'
-                         f'<i lang="la">{esc(model["scientific_name"])}</i></span></a>'
-                         f'<p>{esc(prompt)}</p><small>{esc(availability)}</small></li>')
-        return (f'<section id="compare-two-crabs" class="observation-section"><h2>{esc(route["title"])}</h2>'
-                f'<p>{esc(route["description"])}</p><ol>{"".join(stops)}</ol></section>')
+        stage_tabs = []
+        for index, (model, stop) in enumerate(zip(self.route_models, stops_data)):
+            active = " is-active" if index == 0 else ""
+            pressed = "true" if index == 0 else "false"
+            step_label = show["stopLabel"].replace("{n}", str(index + 1))
+            stops.append(
+                f'<li class="lab-stop{active}" data-lab-stop="{index}">'
+                f'<div class="lab-stop-meta"><span class="lab-stop-badge">{esc(step_label)}</span>'
+                f'<button class="lab-focus-btn" type="button" data-lab-select="{index}" aria-pressed="{pressed}">'
+                f'<i data-lucide="eye"></i><span>{esc(text["observe"])}</span></button></div>'
+                f'<a href="{esc(stop["url"])}"><img src="{esc(stop["thumbnail"])}" '
+                f'width="128" height="72" alt="" loading="lazy"><span>{esc(stop["name"])}'
+                f'<i lang="la">{esc(model["scientific_name"])}</i></span></a>'
+                f'<p>{esc(stop["prompt"])}</p><small>{esc(stop["availability"])}</small></li>'
+            )
+            stage_tabs.append(
+                f'<button class="lab-tab{" is-active" if index == 0 else ""}" type="button" '
+                f'data-lab-select="{index}" aria-pressed="{pressed}">'
+                f'<span class="lab-tab-num">0{index + 1}</span><span>{esc(stop["name"])}</span></button>'
+            )
+        first = stops_data[0]
+        return f"""
+    <section id="compare-two-crabs" class="observation-section observation-lab band-tint">
+      <div class="lab-ambient" aria-hidden="true"></div>
+      <div class="lab-grid">
+        <div class="lab-copy">
+          <div class="lab-head" data-reveal>
+            <p class="section-eyebrow">{esc(show['eyebrow'])}</p>
+            <h2>{esc(route['title'])}</h2>
+            <p class="lab-lede">{esc(route['description'])}</p>
+          </div>
+          <ol class="lab-list">{"".join(stops)}</ol>
+          <div class="lab-earned" id="lab-earned" data-reveal>
+            <span class="lab-earned-icon" aria-hidden="true"><i data-lucide="compass"></i></span>
+            <div>
+              <strong id="lab-earned-title">{esc(show['eyebrow'])}</strong>
+              <span id="lab-earned-body">{esc(show['compareHint'])}</span>
+            </div>
+          </div>
+        </div>
+        <div class="lab-stage-col">
+          <div class="lab-stage-card" id="lab-stage-card" role="region" aria-label="{esc(route['title'])}" tabindex="-1" data-reveal>
+            <div class="lab-stage-tabs" role="group" aria-label="{esc(route['title'])}">{"".join(stage_tabs)}</div>
+            <div class="lab-stage-viewport" id="lab-stage-viewport">
+              <img class="lab-stage-img" id="lab-stage-img" src="{esc(first['image'])}" alt="{esc(text['imageAlt'].replace('{name}', first['name']))}" width="1024" height="576" loading="lazy">
+              <div class="lab-3d-mount" id="lab-3d-mount" hidden></div>
+              <div class="lab-stage-status" id="lab-stage-status" role="status" hidden></div>
+              <div class="lab-callout" id="lab-callout"><i data-lucide="eye"></i><span id="lab-callout-text">{esc(first['prompt'])}</span></div>
+            </div>
+            <div class="lab-stage-footer">
+              <button class="button" id="lab-spin-3d" type="button"><i data-lucide="box"></i><span>{esc(show['spinHere'])}</span></button>
+              <a class="button secondary" id="lab-open-detail" href="{esc(first['url'])}">{esc(show['openPage'])}<i data-lucide="arrow-up-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>"""
 
     def route_backlink(self, model, locale):
         if model not in self.route_models:

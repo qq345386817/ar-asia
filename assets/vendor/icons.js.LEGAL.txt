@@ -13,6 +13,9 @@ lucide/dist/esm/icons/book-open.mjs:
 lucide/dist/esm/icons/box.mjs:
 lucide/dist/esm/icons/bug.mjs:
 lucide/dist/esm/icons/check.mjs:
+lucide/dist/esm/icons/chevron-right.mjs:
+lucide/dist/esm/icons/compass.mjs:
+lucide/dist/esm/icons/eye.mjs:
 lucide/dist/esm/icons/layers.mjs:
 lucide/dist/esm/icons/leaf.mjs:
 lucide/dist/esm/icons/maximize.mjs:
@@ -23,6 +26,7 @@ lucide/dist/esm/icons/printer.mjs:
 lucide/dist/esm/icons/refresh-cw.mjs:
 lucide/dist/esm/icons/rotate-ccw.mjs:
 lucide/dist/esm/icons/search.mjs:
+lucide/dist/esm/icons/sparkles.mjs:
 lucide/dist/esm/icons/waves-horizontal.mjs:
 lucide/dist/esm/icons/x.mjs:
 lucide/dist/esm/lucide.mjs:

@@ -1,0 +1,502 @@
+{
+  "heroSpecimens": [
+    {
+      "stem": "sakura_cherry_blossom",
+      "accent": "#d46a88"
+    },
+    {
+      "stem": "japanese_freshwater_crab_lowpoly",
+      "accent": "#c87b3b"
+    },
+    {
+      "stem": "striped_snake",
+      "accent": "#3b8a62"
+    },
+    {
+      "stem": "indian_lotus",
+      "accent": "#2d8760"
+    }
+  ],
+  "locales": {
+    "en-US": {
+      "proof": [
+        "62 3D specimens",
+        "8 languages",
+        "CC0 · iPhone, iPad, Mac & Vision Pro"
+      ],
+      "stage": {
+        "badge": "Live 3D Stage",
+        "dragHint": "Switch specimens or launch interactive 3D right here.",
+        "switcherLabel": "Choose a featured specimen",
+        "openRecord": "Full record"
+      },
+      "route": {
+        "eyebrow": "Guided Observation",
+        "stopLabel": "Stop {n}",
+        "compareHint": "Switch between the two specimens to compare their traits.",
+        "spinHere": "Spin Stop 1 in 3D",
+        "openPage": "Open 3D page",
+        "earnedTitle": "Both stops compared",
+        "earnedBody": "You spotted both clues — explore all 62 models online or offline in the app."
+      },
+      "workflow": {
+        "eyebrow": "Simple by design",
+        "title": "Observe nature in three natural steps",
+        "steps": [
+          {
+            "title": "1. Spin & inspect in 3D",
+            "body": "Open any specimen in your browser to orbit, zoom into structures, and play or pause source animations."
+          },
+          {
+            "title": "2. Compare with guided prompts",
+            "body": "Follow focused observation questions and taxonomy notes to notice claws, shell edges, petals, and joints."
+          },
+          {
+            "title": "3. Print cards or take offline",
+            "body": "Build A4 or Letter flashcards with optional scientific names, or save specimens offline on Apple devices."
+          }
+        ]
+      },
+      "featured": {
+        "eyebrow": "Curated Atlas",
+        "subtitle": "Start with twelve highlights, filter by theme or animation, and add any specimen to your printable card set."
+      },
+      "beyond": {
+        "eyebrow": "Beyond the 3D viewer",
+        "title": "Made for classrooms, study desks, and every Apple screen",
+        "cardsBadge": "Printable Study Cards",
+        "cardsTitle": "Turn any specimen into ready-to-print flashcards",
+        "cardsMeta": "A4 & Letter · PDF export · Saved locally in your browser",
+        "cardsCta": "Open study cards",
+        "platformsBadge": "Native Apple App",
+        "platformsTitle": "Offline 3D on iPhone, iPad, Mac, and Apple Vision Pro",
+        "platformChips": [
+          "iPhone & iPad · Camera AR",
+          "Mac · Desktop 3D",
+          "Apple Vision Pro · Spatial Volumes"
+        ]
+      },
+      "appEyebrow": "Download Little Nature"
+    },
+    "de-DE": {
+      "proof": [
+        "62 3D-Exemplare",
+        "8 Sprachen",
+        "CC0 · iPhone, iPad, Mac & Vision Pro"
+      ],
+      "stage": {
+        "badge": "Interaktive 3D-Bühne",
+        "dragHint": "Wechsle Exemplare oder starte direkt hier die 3D-Ansicht.",
+        "switcherLabel": "Ausgewähltes Exemplar wählen",
+        "openRecord": "Zum Eintrag"
+      },
+      "route": {
+        "eyebrow": "Geführte Beobachtung",
+        "stopLabel": "Station {n}",
+        "compareHint": "Wechsle zwischen beiden Exemplaren, um Merkmale zu vergleichen.",
+        "spinHere": "Station 1 in 3D drehen",
+        "openPage": "3D-Seite öffnen",
+        "earnedTitle": "Beide Stationen verglichen",
+        "earnedBody": "Beide Merkmale entdeckt — erkunde alle 62 Modelle online oder offline in der App."
+      },
+      "workflow": {
+        "eyebrow": "Einfach aufgebaut",
+        "title": "Natur in drei klaren Schritten entdecken",
+        "steps": [
+          {
+            "title": "1. In 3D drehen & prüfen",
+            "body": "Öffne Exemplare direkt im Browser, zoome an Details heran und steuere vorhandene Animationen."
+          },
+          {
+            "title": "2. Gezielt vergleichen",
+            "body": "Nutze kurze Beobachtungsfragen und Taxonomie-Hinweise für Scheren, Panzerränder, Blüten und Gelenke."
+          },
+          {
+            "title": "3. Drucken oder offline nutzen",
+            "body": "Erstelle A4- oder Letter-Lernkarten mit optionalen Fachnamen oder speichere Modelle offline auf Apple-Geräten."
+          }
+        ]
+      },
+      "featured": {
+        "eyebrow": "Kuratierter Atlas",
+        "subtitle": "Beginne mit zwölf ausgewählten Modellen, filtere nach Thema oder Animation und sammle Karten zum Ausdrucken."
+      },
+      "beyond": {
+        "eyebrow": "Mehr als ein 3D-Viewer",
+        "title": "Für Unterricht, Schreibtisch und jedes Apple-Gerät",
+        "cardsBadge": "Druckbare Lernkarten",
+        "cardsTitle": "Aus jedem Modell werden fertige Natur-Lernkarten",
+        "cardsMeta": "A4 & Letter · PDF-Speicherung · Lokal im Browser",
+        "cardsCta": "Lernkarten öffnen",
+        "platformsBadge": "Native Apple-App",
+        "platformsTitle": "Offline in 3D auf iPhone, iPad, Mac und Apple Vision Pro",
+        "platformChips": [
+          "iPhone & iPad · Kamera-AR",
+          "Mac · Desktop-3D",
+          "Apple Vision Pro · Räumliche Volumen"
+        ]
+      },
+      "appEyebrow": "Little Nature laden"
+    },
+    "ja": {
+      "proof": [
+        "62点の3D標本",
+        "8言語対応",
+        "CC0 · iPhone・iPad・Mac・Vision Pro"
+      ],
+      "stage": {
+        "badge": "ライブ3Dステージ",
+        "dragHint": "標本を切り替えて、このまま3Dで回転・観察できます。",
+        "switcherLabel": "注目の標本を切り替える",
+        "openRecord": "標本ページへ"
+      },
+      "route": {
+        "eyebrow": "観察ルート",
+        "stopLabel": "ステップ {n}",
+        "compareHint": "2つの標本を切り替えて、形のちがいを見比べましょう。",
+        "spinHere": "第1標本を3Dで回す",
+        "openPage": "3Dページを開く",
+        "earnedTitle": "2つの標本を見比べました",
+        "earnedBody": "観察のポイントを確認できました。全62点の標本はウェブやアプリでも観察できます。"
+      },
+      "workflow": {
+        "eyebrow": "シンプルな体験",
+        "title": "3つのステップで、自然をもっと身近に",
+        "steps": [
+          {
+            "title": "1. 3Dで回して観察",
+            "body": "ブラウザのまま標本を回転・拡大し、対応モデルのアニメーションを再生・一時停止できます。"
+          },
+          {
+            "title": "2. 問いに沿って見比べる",
+            "body": "はさみの大きさ、甲羅の縁、花びらの形など、観察の問いと分類情報から細部に気づけます。"
+          },
+          {
+            "title": "3. カード印刷とオフライン保存",
+            "body": "学名付きでA4・Letterの学習カードを印刷したり、Apple端末のアプリに保存してオフライン観察できます。"
+          }
+        ]
+      },
+      "featured": {
+        "eyebrow": "注目の標本コレクション",
+        "subtitle": "厳選12点から始めて、テーマやアニメーションで絞り込み、気になる標本を学習カードに追加できます。"
+      },
+      "beyond": {
+        "eyebrow": "3D表示のその先へ",
+        "title": "授業にも、デスクにも、Appleの各デバイスにも",
+        "cardsBadge": "印刷できる学習カード",
+        "cardsTitle": "選んだ標本から、すぐに使える自然学習カードを作成",
+        "cardsMeta": "A4・Letter対応 · PDF保存 · ブラウザ内に保存",
+        "cardsCta": "学習カードを作る",
+        "platformsBadge": "Appleネイティブアプリ",
+        "platformsTitle": "iPhone・iPad・Mac・Apple Vision Proでオフライン観察",
+        "platformChips": [
+          "iPhone・iPad · カメラAR",
+          "Mac · デスクトップ3D",
+          "Apple Vision Pro · 空間ボリューム"
+        ]
+      },
+      "appEyebrow": "アプリを入手"
+    },
+    "ko": {
+      "proof": [
+        "3D 표본 62종",
+        "8개 언어 지원",
+        "CC0 · iPhone·iPad·Mac·Vision Pro"
+      ],
+      "stage": {
+        "badge": "라이브 3D 스테이지",
+        "dragHint": "표본을 바꾸거나 이 자리에서 바로 3D로 돌려 보세요.",
+        "switcherLabel": "추천 표본 선택",
+        "openRecord": "상세 기록"
+      },
+      "route": {
+        "eyebrow": "가이드 관찰 코스",
+        "stopLabel": "코스 {n}",
+        "compareHint": "두 표본을 번갈아 보며 특징 차이를 비교해 보세요.",
+        "spinHere": "첫 번째 표본 3D로 보기",
+        "openPage": "3D 페이지 열기",
+        "earnedTitle": "두 표본 비교 완료",
+        "earnedBody": "두 가지 관찰 포인트를 모두 살펴봤습니다. 62종 전체 표본을 웹과 앱에서 이어서 보세요."
+      },
+      "workflow": {
+        "eyebrow": "간단한 흐름",
+        "title": "세 단계로 시작하는 입체 자연 관찰",
+        "steps": [
+          {
+            "title": "1. 3D로 돌리며 살펴보기",
+            "body": "브라우저에서 바로 표본을 회전하고 확대하며, 지원되는 모델의 애니메이션을 재생·일시 정지할 수 있습니다."
+          },
+          {
+            "title": "2. 질문에 따라 비교하기",
+            "body": "집게 크기, 등딱지 돌기, 꽃잎 대칭처럼 핵심 관찰 질문과 분류 정보를 따라 세부 구조를 발견하세요."
+          },
+          {
+            "title": "3. 카드 인쇄와 오프라인 보관",
+            "body": "학명을 선택해 A4·Letter 학습 카드로 인쇄하거나 Apple 기기 앱에 저장해 오프라인으로 관찰하세요."
+          }
+        ]
+      },
+      "featured": {
+        "eyebrow": "큐레이션 도감",
+        "subtitle": "엄선된 12종 표본부터 탐색하고, 주제·애니메이션으로 걸러내며 학습 카드에 바로 담을 수 있습니다."
+      },
+      "beyond": {
+        "eyebrow": "3D 뷰어 그 이상",
+        "title": "수업과 책상, 모든 Apple 화면을 위한 자연 도감",
+        "cardsBadge": "인쇄용 학습 카드",
+        "cardsTitle": "관심 있는 표본을 바로 인쇄하는 자연 플래시카드",
+        "cardsMeta": "A4 & Letter · PDF 저장 · 브라우저 로컬 보관",
+        "cardsCta": "학습 카드 만들기",
+        "platformsBadge": "Apple 네이티브 앱",
+        "platformsTitle": "iPhone, iPad, Mac, Apple Vision Pro에서 오프라인 관찰",
+        "platformChips": [
+          "iPhone & iPad · 카메라 AR",
+          "Mac · 데스크톱 3D",
+          "Apple Vision Pro · 공간 볼륨"
+        ]
+      },
+      "appEyebrow": "Little Nature 받기"
+    },
+    "zh-Hans": {
+      "proof": [
+        "62 件 3D 标本",
+        "8 种语言",
+        "CC0 · iPhone / iPad / Mac / Vision Pro"
+      ],
+      "stage": {
+        "badge": "实时 3D 标本台",
+        "dragHint": "切换标本，或直接在此启动 3D 旋转与动画预览。",
+        "switcherLabel": "切换精选标本",
+        "openRecord": "查看档案"
+      },
+      "route": {
+        "eyebrow": "引导观察路线",
+        "stopLabel": "第 {n} 站",
+        "compareHint": "切换两站标本，逐项对照双螯与背甲边缘的差异。",
+        "spinHere": "在此 3D 转动第 1 站",
+        "openPage": "打开 3D 详情页",
+        "earnedTitle": "已完成两站对照观察",
+        "earnedBody": "已看完两项观察提示——继续浏览全部 62 件标本，或在 App 中离线保存。"
+      },
+      "workflow": {
+        "eyebrow": "自然顺手的体验",
+        "title": "三步开启立体自然观察",
+        "steps": [
+          {
+            "title": "1. 在浏览器里 3D 旋转观察",
+            "body": "打开任意标本即可自由拖拽角度、放大细节，并播放或暂停已有生物动画。"
+          },
+          {
+            "title": "2. 顺着观察问题对照特征",
+            "body": "结合具体观察问题与分类学信息，从螯、背甲、花瓣到节肢逐步看清结构。"
+          },
+          {
+            "title": "3. 打印学习卡或离线随身带",
+            "body": "自由挑选标本排版 A4 / Letter 闪卡导出 PDF，或在 Apple 各平台离线随时查看。"
+          }
+        ]
+      },
+      "featured": {
+        "eyebrow": "精选标本图录",
+        "subtitle": "先从 12 件代表标本开始，支持按名称、学名、主题与动画实时筛选，一键加入可打印学习卡。"
+      },
+      "beyond": {
+        "eyebrow": "不止于在线看 3D",
+        "title": "从课堂桌面的纸质卡片，到每一块 Apple 屏幕",
+        "cardsBadge": "可打印自然学习卡",
+        "cardsTitle": "挑几件标本，一键排成可打印的课堂学习卡",
+        "cardsMeta": "支持 A4 & Letter · 浏览器导出 PDF · 本地保存选择",
+        "cardsCta": "制作学习卡",
+        "platformsBadge": "原生 Apple 应用",
+        "platformsTitle": "覆盖 iPhone、iPad、Mac 与 Apple Vision Pro 的离线 3D 图鉴",
+        "platformChips": [
+          "iPhone & iPad · 相机 AR",
+          "Mac · 桌面 3D 预览",
+          "Apple Vision Pro · 独立立体窗口"
+        ]
+      },
+      "appEyebrow": "下载小小自然"
+    },
+    "zh-Hant": {
+      "proof": [
+        "62 件 3D 標本",
+        "8 種語言",
+        "CC0 · iPhone / iPad / Mac / Vision Pro"
+      ],
+      "stage": {
+        "badge": "即時 3D 標本台",
+        "dragHint": "切換標本，或直接在此啟動 3D 旋轉與動畫預覽。",
+        "switcherLabel": "切換精選標本",
+        "openRecord": "檢視檔案"
+      },
+      "route": {
+        "eyebrow": "引導觀察路線",
+        "stopLabel": "第 {n} 站",
+        "compareHint": "切換兩站標本，逐項對照雙螯與背甲邊緣的差異。",
+        "spinHere": "在此 3D 轉動第 1 站",
+        "openPage": "開啟 3D 詳情頁",
+        "earnedTitle": "已完成兩站對照觀察",
+        "earnedBody": "已看完兩項觀察提示——繼續瀏覽全部 62 件標本，或在 App 中離線保存。"
+      },
+      "workflow": {
+        "eyebrow": "自然順手的體驗",
+        "title": "三步開啟立體自然觀察",
+        "steps": [
+          {
+            "title": "1. 在瀏覽器裡 3D 旋轉觀察",
+            "body": "開啟任意標本即可自由拖曳角度、放大細節，並播放或暫停已有生物動畫。"
+          },
+          {
+            "title": "2. 順著觀察問題對照特徵",
+            "body": "結合具體觀察問題與分類學資訊，從螯、背甲、花瓣到節肢逐步看清結構。"
+          },
+          {
+            "title": "3. 列印學習卡或離線隨身帶",
+            "body": "自由挑選標本排版 A4 / Letter 學習卡匯出 PDF，或在 Apple 各平台離線隨時檢視。"
+          }
+        ]
+      },
+      "featured": {
+        "eyebrow": "精選標本圖錄",
+        "subtitle": "先從 12 件代表標本開始，支援依名稱、學名、主題與動畫即時篩選，一鍵加入可列印學習卡。"
+      },
+      "beyond": {
+        "eyebrow": "不止於線上看 3D",
+        "title": "從課堂桌面的紙本卡片，到每一塊 Apple 螢幕",
+        "cardsBadge": "可列印自然學習卡",
+        "cardsTitle": "挑幾件標本，一鍵排成可列印的課堂學習卡",
+        "cardsMeta": "支援 A4 & Letter · 瀏覽器匯出 PDF · 本地儲存選擇",
+        "cardsCta": "製作學習卡",
+        "platformsBadge": "原生 Apple 應用",
+        "platformsTitle": "涵蓋 iPhone、iPad、Mac 與 Apple Vision Pro 的離線 3D 圖鑑",
+        "platformChips": [
+          "iPhone & iPad · 相機 AR",
+          "Mac · 桌面 3D 預覽",
+          "Apple Vision Pro · 獨立立體視窗"
+        ]
+      },
+      "appEyebrow": "下載小小自然"
+    },
+    "fr-FR": {
+      "proof": [
+        "62 spécimens 3D",
+        "8 langues",
+        "CC0 · iPhone, iPad, Mac & Vision Pro"
+      ],
+      "stage": {
+        "badge": "Scène 3D en direct",
+        "dragHint": "Changez de spécimen ou lancez la vue 3D interactive ici.",
+        "switcherLabel": "Choisir un spécimen présenté",
+        "openRecord": "Fiche complète"
+      },
+      "route": {
+        "eyebrow": "Observation guidée",
+        "stopLabel": "Étape {n}",
+        "compareHint": "Basculez entre les deux spécimens pour comparer leurs traits.",
+        "spinHere": "Tourner l’étape 1 en 3D",
+        "openPage": "Ouvrir la fiche 3D",
+        "earnedTitle": "Les deux étapes ont été comparées",
+        "earnedBody": "Les deux indices sont observés — explorez les 62 modèles en ligne ou hors ligne dans l’app."
+      },
+      "workflow": {
+        "eyebrow": "Simple et direct",
+        "title": "Observer la nature en trois étapes",
+        "steps": [
+          {
+            "title": "1. Faire pivoter en 3D",
+            "body": "Ouvrez chaque spécimen dans votre navigateur pour tourner autour, zoomer et contrôler les animations."
+          },
+          {
+            "title": "2. Comparer avec des repères",
+            "body": "Suivez des questions d’observation précises et la taxonomie pour repérer pinces, carapaces et pétales."
+          },
+          {
+            "title": "3. Imprimer ou emporter hors ligne",
+            "body": "Créez des fiches A4 ou Letter avec noms scientifiques, ou conservez les modèles hors ligne sur Apple."
+          }
+        ]
+      },
+      "featured": {
+        "eyebrow": "Atlas sélectionné",
+        "subtitle": "Commencez avec douze spécimens choisis, filtrez par thème ou animation et composez vos fiches à imprimer."
+      },
+      "beyond": {
+        "eyebrow": "Au-delà de la visionneuse 3D",
+        "title": "Conçu pour la classe, le bureau et chaque écran Apple",
+        "cardsBadge": "Fiches à imprimer",
+        "cardsTitle": "Transformez chaque spécimen en fiche nature prête à imprimer",
+        "cardsMeta": "A4 & Letter · Export PDF · Enregistré dans votre navigateur",
+        "cardsCta": "Ouvrir les fiches",
+        "platformsBadge": "App Apple native",
+        "platformsTitle": "La 3D hors ligne sur iPhone, iPad, Mac et Apple Vision Pro",
+        "platformChips": [
+          "iPhone & iPad · AR caméra",
+          "Mac · 3D sur bureau",
+          "Apple Vision Pro · Volumes spatiaux"
+        ]
+      },
+      "appEyebrow": "Télécharger Little Nature"
+    },
+    "es-ES": {
+      "proof": [
+        "62 ejemplares 3D",
+        "8 idiomas",
+        "CC0 · iPhone, iPad, Mac y Vision Pro"
+      ],
+      "stage": {
+        "badge": "Escenario 3D en vivo",
+        "dragHint": "Cambia de ejemplar o abre la vista 3D interactiva aquí mismo.",
+        "switcherLabel": "Elegir ejemplar destacado",
+        "openRecord": "Ficha completa"
+      },
+      "route": {
+        "eyebrow": "Observación guiada",
+        "stopLabel": "Parada {n}",
+        "compareHint": "Alterna entre los dos ejemplares para comparar sus rasgos.",
+        "spinHere": "Girar parada 1 en 3D",
+        "openPage": "Abrir página 3D",
+        "earnedTitle": "Has comparado ambas paradas",
+        "earnedBody": "Ya revisaste ambas pistas — sigue explorando los 62 modelos en la web o sin conexión en la app."
+      },
+      "workflow": {
+        "eyebrow": "Diseño claro",
+        "title": "Observa la naturaleza en tres pasos sencillos",
+        "steps": [
+          {
+            "title": "1. Gira y explora en 3D",
+            "body": "Abre cualquier ejemplar en tu navegador para rotarlo, acercarte a los detalles y reproducir animaciones."
+          },
+          {
+            "title": "2. Compara con preguntas guía",
+            "body": "Sigue pistas de observación concretas y datos taxonómicos para fijarte en pinzas, caparazones y pétalos."
+          },
+          {
+            "title": "3. Imprime fichas o llévalo sin conexión",
+            "body": "Prepara tarjetas A4 o Letter con nombres científicos opcionales, o guarda modelos sin conexión en Apple."
+          }
+        ]
+      },
+      "featured": {
+        "eyebrow": "Atlas seleccionado",
+        "subtitle": "Empieza por doce ejemplares destacados, filtra por tema o animación y añade fichas listas para imprimir."
+      },
+      "beyond": {
+        "eyebrow": "Más allá del visor 3D",
+        "title": "Pensado para el aula, el escritorio y cada pantalla Apple",
+        "cardsBadge": "Fichas imprimibles",
+        "cardsTitle": "Convierte cualquier ejemplar en tarjetas de estudio listas para imprimir",
+        "cardsMeta": "A4 y Letter · Guardar como PDF · Guardado en tu navegador",
+        "cardsCta": "Abrir fichas",
+        "platformsBadge": "App nativa de Apple",
+        "platformsTitle": "Modelos 3D sin conexión en iPhone, iPad, Mac y Apple Vision Pro",
+        "platformChips": [
+          "iPhone y iPad · AR con cámara",
+          "Mac · 3D de escritorio",
+          "Apple Vision Pro · Volúmenes espaciales"
+        ]
+      },
+      "appEyebrow": "Descarga Little Nature"
+    }
+  }
+}
