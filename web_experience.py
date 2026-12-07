@@ -132,7 +132,7 @@ class Experience:
         )
         return f"""
     <header class="site-header">
-      <a class="brand" href="/{locale}/"><img src="/favicon-64.png" alt="" width="36" height="36"><span>Little Nature</span></a>
+      <a class="brand" href="/{locale}/"><img src="{asset_url('/apple-touch-icon.png')}" alt="" width="36" height="36"><span>Little Nature</span></a>
       <div class="header-actions">
         <nav class="nav-links" aria-label="{esc(spec['models'])}">
           <a href="/{locale}/models/"{model_current}>{esc(spec['models'])}</a>
@@ -161,7 +161,7 @@ class Experience:
         return f"""
     <aside class="app-band" data-reveal>
       <div class="app-band-inner">
-        <img src="/app-icon.png" alt="" width="64" height="64" loading="lazy">
+        <img src="{asset_url('/app-icon.png')}" alt="" width="64" height="64" loading="lazy">
         <div class="app-band-copy">{eyebrow}<h2>{esc(text['appTitle'])}</h2><p>{esc(body)}</p><p class="spatial-status">{esc(text['visionStatus'])}</p></div>
         <a class="button app-store-link" data-surface="{esc(surface)}" href="{esc(self.app_url(locale, surface))}">{esc(text['appCta'])}<i data-lucide="arrow-up-right"></i></a>
       </div>
@@ -186,8 +186,10 @@ class Experience:
   <meta name="apple-itunes-app" content="app-id=6766551832">
   <link rel="canonical" href="{SITE}/{locale}/{path}">
   {alternates}<link rel="alternate" hreflang="x-default" href="{SITE}/en-US/{path}">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="{asset_url('/favicon.ico')}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{asset_url('/favicon-32.png')}">
+  <link rel="icon" type="image/png" sizes="64x64" href="{asset_url('/favicon-64.png')}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{asset_url('/apple-touch-icon.png')}">
   <link rel="stylesheet" href="{asset_url('/style/base.css')}">
   <link rel="stylesheet" href="{asset_url('/style/experience.css')}">{route_style}
   <meta property="og:title" content="{esc(title)}">
@@ -195,7 +197,10 @@ class Experience:
   <meta property="og:type" content="website">
   <meta property="og:url" content="{SITE}/{locale}/{path}">
   <meta property="og:image" content="{SITE}/app-icon.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="{SITE}/app-icon.png">
   <script type="application/ld+json">{json_script(schema)}</script>
 </head>
 <body class="{body_class}"><div class="scroll-progress" aria-hidden="true"></div><main class="site-shell experience-shell">"""

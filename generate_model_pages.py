@@ -346,7 +346,7 @@ def nav(locale, slug):
     return f"""
     <header class="site-header">
       <a class="brand" href="../../../{locale}/" aria-label="Little Nature">
-        <span class="brand-mark">LN</span>
+        <img src="{asset_url('/apple-touch-icon.png')}" alt="" width="36" height="36">
         <span>Little Nature</span>
       </a>
       <div class="header-actions">
@@ -712,9 +712,10 @@ def render_page(model, locale, all_models, experience):
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#10201c" media="(prefers-color-scheme: dark)">
-  <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="../../../favicon-64.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="../../../apple-touch-icon.png">
+  <link rel="icon" href="{asset_url('/favicon.ico')}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{asset_url('/favicon-32.png')}">
+  <link rel="icon" type="image/png" sizes="64x64" href="{asset_url('/favicon-64.png')}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{asset_url('/apple-touch-icon.png')}">
   <link rel="stylesheet" href="{asset_url('/style/base.css')}">
   <link rel="stylesheet" href="{asset_url('/style/experience.css')}">
 {meta_links(locale, slug)}
@@ -888,9 +889,10 @@ def render_model_index(models, locale):
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#10201c" media="(prefers-color-scheme: dark)">
-  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="../../favicon-64.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+  <link rel="icon" href="{asset_url('/favicon.ico')}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{asset_url('/favicon-32.png')}">
+  <link rel="icon" type="image/png" sizes="64x64" href="{asset_url('/favicon-64.png')}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{asset_url('/apple-touch-icon.png')}">
   <link rel="stylesheet" href="../../style/base.css">
 {chr(10).join(alternate_links)}
   <meta property="og:title" content="{esc(title)}">
@@ -914,7 +916,7 @@ def render_model_index(models, locale):
   <main class="site-shell">
     <header class="site-header">
       <a class="brand" href="../../{locale}/" aria-label="Little Nature">
-        <span class="brand-mark">LN</span>
+        <img src="{asset_url('/apple-touch-icon.png')}" alt="" width="36" height="36">
         <span>Little Nature</span>
       </a>
       <div class="header-actions">
@@ -996,9 +998,10 @@ def render_category_page(all_models, locale, category):
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#10201c" media="(prefers-color-scheme: dark)">
-  <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="../../../favicon-64.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="../../../apple-touch-icon.png">
+  <link rel="icon" href="{asset_url('/favicon.ico')}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{asset_url('/favicon-32.png')}">
+  <link rel="icon" type="image/png" sizes="64x64" href="{asset_url('/favicon-64.png')}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{asset_url('/apple-touch-icon.png')}">
   <link rel="stylesheet" href="../../../style/base.css">
 {alternate_links(locale, lambda candidate: category_url(candidate, category))}
   <meta property="og:title" content="{esc(title)}">
@@ -1022,7 +1025,7 @@ def render_category_page(all_models, locale, category):
   <main class="site-shell">
     <header class="site-header">
       <a class="brand" href="../../../{locale}/" aria-label="Little Nature">
-        <span class="brand-mark">LN</span>
+        <img src="{asset_url('/apple-touch-icon.png')}" alt="" width="36" height="36">
         <span>Little Nature</span>
       </a>
       <div class="header-actions">
@@ -1199,6 +1202,7 @@ def update_website_privacy(experience, locale, document=None):
         head_end = None
         main_end = None
         has_experience_style = False
+        has_favicon_ico = False
         has_footer = False
 
         def __init__(self):
@@ -1227,6 +1231,21 @@ def update_website_privacy(experience, locale, document=None):
                 additions = ("experience-site", "policy-site") if tag == "body" else ("site-shell", "experience-shell")
                 attrs["class"] = " ".join(dict.fromkeys([*classes, *additions]))
                 self.replace_tag(tag, attrs)
+            if tag == "link" and attrs.get("rel") in ("icon", "apple-touch-icon"):
+                icon_href = attrs.get("href", "").split("?", 1)[0]
+                if icon_href.endswith("favicon.ico"):
+                    self.has_favicon_ico = True
+                    attrs["href"] = asset_url("/favicon.ico")
+                    self.replace_tag(tag, attrs)
+                elif icon_href.endswith("favicon-32.png"):
+                    attrs["href"] = asset_url("/favicon-32.png")
+                    self.replace_tag(tag, attrs)
+                elif icon_href.endswith("favicon-64.png"):
+                    attrs["href"] = asset_url("/favicon-64.png")
+                    self.replace_tag(tag, attrs)
+                elif icon_href.endswith("apple-touch-icon.png"):
+                    attrs["href"] = asset_url("/apple-touch-icon.png")
+                    self.replace_tag(tag, attrs)
             if tag == "link" and attrs.get("rel") == "stylesheet":
                 stylesheet = attrs.get("href", "").split("?", 1)[0]
                 if stylesheet.endswith("/style/base.css"):
@@ -1289,6 +1308,8 @@ def update_website_privacy(experience, locale, document=None):
         raise ValueError("Cannot locate privacy-policy content: " + locale)
     if parser.header_start is not None and parser.header_end is not None:
         replacements.append((parser.header_start, parser.header_end, experience.header(locale, "privacy-policy")))
+    if not parser.has_favicon_ico and parser.head_end is not None:
+        replacements.append((parser.head_end, parser.head_end, f'  <link rel="icon" href="{asset_url("/favicon.ico")}" sizes="any">\n'))
     if not parser.has_experience_style and parser.head_end is not None:
         replacements.append((parser.head_end, parser.head_end, f'<link rel="stylesheet" href="{asset_url("/style/experience.css")}">\n'))
     if not parser.has_footer and parser.main_end is not None:

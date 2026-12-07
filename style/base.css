@@ -37,6 +37,7 @@ a { color: inherit; }
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0 42px; }
 .home-shell .site-header { padding-bottom: 14px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: 0; }
+.brand img { display: block; border-radius: 10px; box-shadow: 0 2px 8px rgba(7, 38, 41, 0.16); }
 .brand-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0f766e, #22c55e); color: #fff; font-weight: 900; }
 .header-actions { display: flex; align-items: center; gap: 14px; }
 .nav-links { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 0.96rem; }
